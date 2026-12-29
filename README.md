@@ -2,6 +2,16 @@
 
 **Supercharge your AI agent's computer use.** By [SuperCmd](https://supercmd.sh).
 
+<p align="center">
+  <a href="https://github.com/shobhit99/scmd/releases/latest/download/scmd.dmg"><img src="docs/download.png" width="320" alt="Download scmd for Mac"></a>
+</p>
+
+Or with Homebrew:
+
+```sh
+brew install --cask shobhit99/tap/scmd
+```
+
 ![The scmd setup window](docs/setup.png)
 
 scmd gives AI agents native Mac actions. Instead of hunting for things with the mouse, an agent types one short command and it happens at once: open an app, switch to a browser tab, tile a window, run a menu item, change the volume.
@@ -10,13 +20,9 @@ It works with agents that can only use the keyboard and mouse, and with agents t
 
 ## Install
 
-Needs macOS 15 or later. Download `scmd.dmg` from the [latest release](https://github.com/shobhit99/scmd/releases/latest), drag scmd to Applications and open it. The setup window asks for the permissions, then gives you the prompt to paste into your agent. After that scmd stays in the menu bar, where you can open the setup window again or quit. It updates itself: new versions download in the background and install when scmd quits.
+Needs macOS 15 or later. Open the download, drag scmd to Applications and open it. The setup window asks for the permissions, then gives you the prompt to paste into your agent.
 
-To use `scmd` in a terminal too:
-
-```sh
-sudo ln -s /Applications/scmd.app/Contents/MacOS/scmd /usr/local/bin/scmd
-```
+scmd stays in the menu bar and updates itself. Homebrew also adds the `scmd` command to your terminal.
 
 ### From source
 
@@ -73,7 +79,7 @@ Allow `scmd` itself, not the terminal or agent that runs it. You only do it once
 
 ## Releasing
 
-Raise both version numbers in `Info.plist`, commit, push, then run `./release.sh notes.txt`. It tests, signs, notarizes and publishes a GitHub release, and installed copies update from it.
+Raise both version numbers in `Info.plist`, commit, push, then run `./release.sh notes.txt`. It tests, signs, notarizes and publishes a GitHub release, and installed copies update from it. Then put the new version and the SHA-256 of `scmd.dmg` in `Casks/scmd.rb` in [the Homebrew tap](https://github.com/shobhit99/homebrew-tap).
 
 ## License
 
