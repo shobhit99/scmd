@@ -3,7 +3,11 @@
 **Supercharge your AI agent's computer use.** By [SuperCmd](https://supercmd.sh).
 
 <p align="center">
-  <a href="https://github.com/shobhit99/scmd/releases/latest/download/scmd.dmg"><img src="docs/download.png" width="320" alt="Download scmd for Mac"></a>
+  <img src="docs/setup.png" width="480" alt="The scmd setup window">
+</p>
+
+<p align="center">
+  <a href="https://github.com/shobhit99/scmd/releases/latest/download/scmd.dmg"><img src="docs/download.png" width="213" alt="Download scmd for Mac"></a>
 </p>
 
 Or with Homebrew:
@@ -11,8 +15,6 @@ Or with Homebrew:
 ```sh
 brew install --cask shobhit99/tap/scmd
 ```
-
-![The scmd setup window](docs/setup.png)
 
 scmd gives AI agents native Mac actions. Instead of hunting for things with the mouse, an agent types one short command and it happens at once: open an app, switch to a browser tab, tile a window, run a menu item, change the volume.
 
