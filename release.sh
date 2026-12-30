@@ -47,5 +47,8 @@ cat > dist/appcast.xml <<XML
 XML
 xmllint --noout dist/appcast.xml
 
-gh release create "$tag" dist/scmd.dmg dist/appcast.xml --target "$(git rev-parse HEAD)" \
+# supercmd.sh/scmd-harness shows the prompt from the latest release.
+dist/scmd.app/Contents/MacOS/scmd instructions > dist/prompt.txt
+
+gh release create "$tag" dist/scmd.dmg dist/appcast.xml dist/prompt.txt --target "$(git rev-parse HEAD)" \
   --title "scmd $version" --notes "$notes"

@@ -170,6 +170,12 @@ struct OnboardingView: View {
                     .buttonStyle(ConsoleButton(.quiet))
             }
             .padding(.top, 18)
+            SwiftUI.Link(destination: URL(string: "https://supercmd.sh/scmd-harness")!) {
+                Text("Get the latest prompt").underline().foregroundStyle(Ink.muted)
+            }
+            .pointerStyle(.link)
+            .font(.system(size: 12, design: .monospaced))
+            .padding(.top, 16)
         }
         .multilineTextAlignment(.center)
         .padding(.bottom, 22)

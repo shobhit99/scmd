@@ -11,8 +11,11 @@ let package = Package(
         .executableTarget(
             name: "scmd",
             dependencies: [.product(name: "Sparkle", package: "Sparkle")],
-            // Where build.sh puts Sparkle inside scmd.app.
-            linkerSettings: [.unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])]
+            // Sparkle's place in scmd.app, and next to the binary for `swift run`.
+            linkerSettings: [.unsafeFlags([
+                "-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks",
+                "-Xlinker", "-rpath", "-Xlinker", "@executable_path",
+            ])]
         ),
         .testTarget(name: "scmdTests", dependencies: ["scmd"]),
     ]
