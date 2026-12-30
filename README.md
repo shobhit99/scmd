@@ -8,6 +8,8 @@
 
 <p align="center">
   <a href="https://github.com/shobhit99/scmd/releases/latest/download/scmd.dmg"><img src="docs/download.png" width="213" alt="Download scmd for Mac"></a>
+  &nbsp;
+  <a href="https://supercmd.sh/scmd-harness/docs"><img src="docs/docs.png" width="100" alt="Read the scmd docs"></a>
 </p>
 
 Or with Homebrew:
