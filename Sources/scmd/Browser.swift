@@ -161,7 +161,7 @@ enum Browser {
         return String((host + parts.path()).prefix(60))
     }
 
-    // MARK: - Links
+    // MARK: - Web
 
     static func open(_ address: String) throws -> Output {
         let text = address.trimmingCharacters(in: .whitespaces)
@@ -180,14 +180,13 @@ enum Browser {
 
     static func search(_ words: String) throws -> Output {
         guard !words.isEmpty else { throw Failure.usage("Search for what?") }
-        let link = Library.links().first { normalized($0.name) == "search" } ?? Link.defaultSearch
-        return try open(link.filled(with: words))
+        return try open(Site.google.url(searching: words))
     }
 
     static func openLink(_ words: [String]) throws -> Output {
-        guard !words.isEmpty else { throw Failure.usage("Which link? See `scmd links`") }
-        let (link, text) = try Link.find(words, in: Library.links())
-        return try open(link.filled(with: text))
+        guard words.count > 1 else { throw Failure.usage("Use: scmd link <site> <words>") }
+        let site = try Apps.pick(words[0], from: Site.all, name: \.name, what: "site")
+        return try open(site.url(searching: words.dropFirst().joined(separator: " ")))
     }
 }
 

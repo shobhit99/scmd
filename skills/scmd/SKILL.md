@@ -1,6 +1,6 @@
 ---
 name: scmd
-description: Control this Mac directly from the shell. Use for opening or switching apps ("open my browser"), switching to an open browser tab, searching the web, opening saved links, running any app's menu commands, moving or tiling windows ("put this top left and that top right"), volume, media, dark mode, System Settings, Apple Shortcuts, notes, snippets, finding files and screenshots. Prefer it to Command-Tab, clicking or keyboard shortcuts.
+description: Control this Mac directly from the shell. Use for opening or switching apps ("open my browser"), switching to an open browser tab, searching the web or a site such as YouTube, running any app's menu commands, moving or tiling windows ("put this top left and that top right"), volume, media, dark mode, System Settings, Apple Shortcuts, finding files and screenshots. Prefer it to Command-Tab, clicking or keyboard shortcuts.
 ---
 
 # scmd
@@ -15,16 +15,15 @@ scmd open "Visual Studio Code"
 scmd apps chrome           # find an exact name
 ```
 
-`scmd context` shows what this Mac has: the default browser, apps by kind, saved links and shortcuts. Run it once before assuming an app exists. `scmd open` also finds open tabs, saved links and web addresses when no app matches.
+`scmd context` shows what this Mac has: the default browser, apps by kind, and shortcuts. Run it once before assuming an app exists. `scmd open` also finds open tabs and web addresses when no app matches.
 
-## Browser, web and links
+## Browser and web
 
 ```sh
 scmd tab github pulls      # switch to an open tab
 scmd tabs --json           # list them all
 scmd search best pizza near me
-scmd link youtube swift concurrency
-scmd links                 # saved links; <text> means it takes words
+scmd link youtube swift concurrency   # also google, github, maps, wikipedia, chatgpt
 scmd url github.com
 ```
 
@@ -73,13 +72,9 @@ Also: `scmd settings bluetooth`, `scmd shortcut <name>`, `scmd desktop next`, `s
 
 `empty-trash`, `quit-all`, `quit-others`, `log-out`, `restart` and `shut-down` need `--yes`. Add it only when the user asked for that exact action. Quitting all apps can also quit you.
 
-## Notes, snippets, files and screen
+## Files and screen
 
 ```sh
-scmd note Call the bank on Friday
-scmd notes bank            # find by name or content
-scmd note-append "Call the bank | Ask about fees"
-scmd snippet signature     # copies it
 scmd file budget           # opens the best match
 scmd files budget
 scmd screenshot full save

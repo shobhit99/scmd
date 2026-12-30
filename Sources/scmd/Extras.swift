@@ -130,7 +130,7 @@ enum Extras {
         try VNImageRequestHandler(url: file).perform([request])
         let text = (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
         guard !text.isEmpty else { throw Failure.failed("No text found there") }
-        Library.copy(text)
+        Clipboard.write(text)
         return Output(text: "Copied: \(text)", fields: ["text": text])
     }
 

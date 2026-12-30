@@ -49,8 +49,13 @@ enum Clipboard {
             text = query.isEmpty ? nil : history.first { matches(query, $0) }
         }
         guard let text else { throw Failure.notFound("No copied item matches \"\(query)\"") }
-        Library.copy(text)
+        write(text)
         return Output(text: "Copied again: \(text.prefix(60))")
+    }
+
+    static func write(_ text: String) {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
     }
 
     private static func requireRecording() throws {

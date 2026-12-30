@@ -19,16 +19,17 @@ enum Instructions {
         Press Control+Shift+Space, type the command, press Return, all in one go. The field is invisible, so nothing appears while you type. Don't wait for it or look for it.
         To run several commands, repeat all three steps for each one.
         If nothing appears afterwards, the command worked. If it failed, a small black box titled "scmd error" appears at the top right for a few seconds and says why. If it lists several names, run the command again with the full name you want.
-        scmd knows which apps, tabs and links this Mac has, so you don't need to find out first. Use the name I say.
+        scmd knows which apps and tabs this Mac has, so you don't need to find out first. Use the name I say.
 
         PICKING A COMMAND
-        "Open X", "go to X", "switch to X": open X. It works out whether X is an app, an open tab, a saved link or a web address. If it finds nothing and X is a website, use url with the full address.
+        "Open X", "go to X", "switch to X": open X. It works out whether X is an app, an open tab or a web address. If it finds nothing and X is a website, use url with the full address.
         "The browser": open browser. It opens whichever browser is the default.
         "The tab with X": tab X
         "Google X", "look up X", "find the best X": search X
+        "Search YouTube for X": link YouTube X
         Something inside the active app, such as a new tab, export or zoom: menu, with the item's name as the app shows it, such as menu New Tab. The start of the name is enough.
         Two windows of one app: click the one you want, then run the window command.
-        After snippet or copy, press Cmd+V to paste.
+        After copy, press Cmd+V to paste.
 
         COMMANDS
         \(commands)

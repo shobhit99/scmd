@@ -148,7 +148,7 @@ import Testing
     @Test func showsErrorsOnly() async {
         #expect(await CommandBar.execute("scmd nope")?.hasPrefix("Unknown command \"nope\"") == true)
         #expect(await CommandBar.execute("system quit-all")?.contains("--yes") == true)
-        #expect(await CommandBar.execute("links extra") != nil)
+        #expect(await CommandBar.execute("running extra") != nil)
         #expect(await CommandBar.execute("help") == nil)
         #expect(await CommandBar.execute("instructions") == nil)
     }
@@ -184,37 +184,15 @@ import Testing
     }
 }
 
-@Suite struct LinkTests {
-    let links = [
-        Link(name: "GitHub", url: "https://github.com/search?q={query}"),
-        Link(name: "GitHub Issues", url: "https://github.com/issues"),
-        Link(name: "Route", url: "https://maps.test/{argument name=\"from\"}/{argument name=\"to\"}"),
-    ]
-
-    @Test func longestNameWinsAndTheRestIsText() throws {
-        #expect(try Link.find(["github", "swift", "testing"], in: links) == (links[0], "swift testing"))
-        #expect(try Link.find(["GitHub", "issues"], in: links) == (links[1], ""))
-        #expect(try Link.find(["rou"], in: links) == (links[2], ""))
+@Suite struct SiteTests {
+    @Test func searchesEscapeWhatWouldChangeTheAddress() {
+        #expect(Site.named("github")?.url(searching: "AT&T c++") == "https://github.com/search?q=AT%26T%20c%2B%2B")
+        #expect(Site.named("git") == nil)
     }
 
-    @Test func fillsAndEscapes() throws {
-        #expect(try links[0].filled(with: "AT&T c++") == "https://github.com/search?q=AT%26T%20c%2B%2B")
-        #expect(try links[2].filled(with: "New York | Boston") == "https://maps.test/New%20York/Boston")
-        #expect(throws: Failure.self) { try links[0].filled(with: "") }
-        #expect(throws: Failure.self) { try links[1].filled(with: "extra") }
-        #expect(throws: Failure.self) { try links[2].filled(with: "only one") }
-    }
-
-    @Test func importKeepsBothOfTwoLinksWithOneNameAndCanRepeat() {
-        let new = [Link(name: "Docs", url: "a"), Link(name: "docs", url: "b"), Link(name: "Docs", url: "a")]
-        let once = Library.adding(new, to: [], name: \.name)
-        #expect(once.map(\.name) == ["Docs", "docs 2"])
-        #expect(Library.adding(new, to: once, name: \.name) == once)
-    }
-
-    @Test func snippetPlaceholders() {
-        #expect(Snippet(name: "a", text: "Hi {clipboard}{cursor}!").rendered(clipboard: "Sam") == "Hi Sam!")
-        #expect(throws: Failure.self) { try Library.nameAndText("no separator", usage: "") }
+    @MainActor @Test func siteSearchNeedsAKnownSiteAndWords() {
+        #expect(throws: Failure.self) { try Browser.openLink(["youtube"]) }
+        #expect(throws: Failure.self) { try Browser.openLink(["nowhere", "swift"]) }
     }
 }
 

@@ -7,15 +7,13 @@ enum Context {
     static func output() -> Output {
         let browser = Apps.defaultBrowser()?.name ?? "none"
         let kinds = Apps.byKind()
-        let links = Library.links(), shortcuts = Extras.shortcutNames()
+        let shortcuts = Extras.shortcutNames()
         var lines = ["Default browser: \(browser)"]
         lines += kinds.map { "\($0.name): " + $0.apps.map(\.name).joined(separator: ", ") }
-        lines.append("Saved links: " + links.map(\.usage).joined(separator: ", "))
         if !shortcuts.isEmpty { lines.append("Shortcuts: " + shortcuts.joined(separator: ", ")) }
         return Output(text: lines.joined(separator: "\n"), fields: [
             "defaultBrowser": browser,
             "apps": kinds.flatMap { kind in kind.apps.map { ["name": $0.name, "kind": kind.name] } },
-            "links": links.map { ["name": $0.name, "url": $0.url] },
             "shortcuts": shortcuts,
         ])
     }
@@ -32,11 +30,11 @@ enum Context {
         // A browser that can't be read shouldn't stop the other lookups.
         if let output = try? Browser.switchTab(to: query) { return output }
         let words = query.split(separator: " ").map(String.init)
-        if let (link, text) = try? Link.find(words, in: Library.links()), let url = try? link.filled(with: text) {
-            return try Browser.open(url)
+        if words.count > 1, let site = Site.named(words[0]) {
+            return try Browser.open(site.url(searching: words.dropFirst().joined(separator: " ")))
         }
         if looksLikeAddress(query) { return try Browser.open(query) }
-        throw Failure.notFound("No app, open tab or saved link matches \"\(query)\"")
+        throw Failure.notFound("No app or open tab matches \"\(query)\"")
     }
 
     nonisolated static func looksLikeAddress(_ text: String) -> Bool {

@@ -53,13 +53,11 @@ scmd volume down
 scmd help            # everything else
 ```
 
-Links, snippets and notes are plain files in `~/.config/scmd`. If you use SuperCmd, `scmd import-supercmd` copies yours in. It only reads SuperCmd's data.
-
 ## Give it to an agent
 
 **If the agent can run shell commands** (Codex, Claude Code), copy or link `skills/scmd` into its skills folder, and make sure `scmd` is on the `PATH` it uses.
 
-**If it can only use the keyboard and mouse** (Skydive), keep scmd open, press **Copy prompt** in its window and paste the result into the agent's custom instructions. The prompt is the same on every Mac, so you can share it. `scmd` works out which apps, tabs and links each Mac has.
+**If it can only use the keyboard and mouse** (Skydive), keep scmd open, press **Copy prompt** in its window and paste the result into the agent's custom instructions. The prompt is the same on every Mac, so you can share it. `scmd` works out which apps and tabs each Mac has.
 
 Control+Shift+Space opens an invisible field that takes any scmd command. Nothing shows on screen unless a command fails. Then a small scmd error appears at the top right for 8 seconds, for the agent and you to read.
 
@@ -79,7 +77,7 @@ Allow `scmd` itself, not the terminal or agent that runs it. You only do it once
 
 - Tabs work in Safari, Dia, and Chrome and most browsers built on it. Firefox and Arc aren't supported.
 - Clipboard history is text only, starts when the bar starts, and is never written to disk. Copies that password managers mark as private are skipped.
-- `scmd` doesn't cover calendar, contacts, the camera, the color picker, saved window layouts or window gaps.
+- `scmd` doesn't cover snippets, notes, saved links, calendar, contacts, the camera, the color picker, saved window layouts or window gaps.
 
 ## Releasing
 

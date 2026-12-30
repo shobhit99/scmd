@@ -15,11 +15,11 @@ struct Command {
 
     static let all: [Command] = [
         Command(group: "This Mac", name: "context", arguments: "",
-                summary: "Show the default browser, installed apps by kind, saved links and shortcuts",
+                summary: "Show the default browser, installed apps by kind, and shortcuts",
                 isLookup: true) { _ in Context.output() },
 
         Command(group: "Apps", name: "open", arguments: "<anything>",
-                summary: "Open an app, or else an open tab, saved link or web address with that name. "
+                summary: "Open an app, or else an open tab or web address with that name. "
                     + "`open browser` is the default browser") { try await Context.open($0.text) },
         Command(group: "Apps", name: "quit", arguments: "<app>", summary: "Quit an app") { try Apps.quit($0.text) },
         Command(group: "Apps", name: "hide", arguments: "<app>", summary: "Hide an app") { try Apps.hide($0.text) },
@@ -38,18 +38,13 @@ struct Command {
             try Browser.listTabs(matching: $0.text)
         },
 
-        Command(group: "Web and links", name: "search", arguments: "<words>",
+        Command(group: "Web", name: "search", arguments: "<words>",
                 summary: "Search the web in the default browser") { try Browser.search($0.text) },
-        Command(group: "Web and links", name: "url", arguments: "<address>", summary: "Open a web address") {
+        Command(group: "Web", name: "url", arguments: "<address>", summary: "Open a web address") {
             try Browser.open($0.text)
         },
-        Command(group: "Web and links", name: "link", arguments: "<name> [text]",
-                summary: "Open a saved link. Separate several values with |") { try Browser.openLink($0.rest) },
-        Command(group: "Web and links", name: "links", arguments: "", summary: "List saved links", isLookup: true) { _ in
-            Library.listLinks()
-        },
-        Command(group: "Web and links", name: "link-add", arguments: "<name> <address>",
-                summary: "Save a link. {query} marks where text goes") { try Library.addLink($0.rest) },
+        Command(group: "Web", name: "link", arguments: "<site> <words>",
+                summary: "Search a site directly: \(Site.all.map(\.name).joined(separator: ", "))") { try Browser.openLink($0.rest) },
 
         Command(group: "Menus of the active app", name: "menu", arguments: "<item> [--app X]",
                 summary: "Run a menu bar command, such as `menu New Window` or `menu File > Export`") {
@@ -97,25 +92,8 @@ struct Command {
             try Extras.runShortcut($0.text)
         },
 
-        Command(group: "Clipboard, snippets and notes", name: "copy", arguments: "<number | words>",
+        Command(group: "Clipboard", name: "copy", arguments: "<number | words>",
                 summary: "Copy something from the clipboard history again. 1 is the newest") { try Clipboard.copy($0.text) },
-        Command(group: "Clipboard, snippets and notes", name: "snippet", arguments: "<name>",
-                summary: "Copy a snippet") { try Library.copySnippet($0.text) },
-        Command(group: "Clipboard, snippets and notes", name: "snippets", arguments: "[words]",
-                summary: "List snippets", isLookup: true) { Library.listSnippets(matching: $0.text) },
-        Command(group: "Clipboard, snippets and notes", name: "snippet-add", arguments: "<name> | <text>",
-                summary: "Save a snippet") { try Library.addSnippet($0.text) },
-        Command(group: "Clipboard, snippets and notes", name: "note", arguments: "<text>", summary: "Save a new note") {
-            try Library.addNote($0.text)
-        },
-        Command(group: "Clipboard, snippets and notes", name: "notes", arguments: "[words]",
-                summary: "Find notes by name or content", isLookup: true) { Library.listNotes(matching: $0.text) },
-        Command(group: "Clipboard, snippets and notes", name: "note-read", arguments: "<name>",
-                summary: "Show a note", isLookup: true) { try Library.readNote($0.text) },
-        Command(group: "Clipboard, snippets and notes", name: "note-open", arguments: "<name>",
-                summary: "Open a note in the default editor") { try Library.openNote($0.text) },
-        Command(group: "Clipboard, snippets and notes", name: "note-append", arguments: "<name> | <text>",
-                summary: "Add to a note") { try Library.appendNote($0.text) },
 
         Command(group: "Files and screen", name: "file", arguments: "<name | path>",
                 summary: "Open the best matching file or folder") { try Extras.openFile($0.text) },
@@ -132,8 +110,6 @@ struct Command {
                 isLookup: true) { _ in Scmd.actionList() },
         Command(group: "scmd", name: "instructions", arguments: "",
                 summary: "Print instructions for an agent that types into the bar") { _ in Output(text: Instructions.text()) },
-        Command(group: "scmd", name: "import-supercmd", arguments: "",
-                summary: "Copy quick links, snippets and notes from SuperCmd") { _ in try Library.importFromSuperCmd() },
         Command(group: "scmd", name: "doctor", arguments: "[--prompt]", summary: "Check permissions, or ask for them",
                 isLookup: true) { await Doctor.check(prompt: $0.prompt) },
         Command(group: "scmd", name: "help", arguments: "", summary: "Show this help", isLookup: true) { _ in
@@ -146,7 +122,7 @@ struct Command {
     /// The rest of the line is the user's own words, so dashes in it aren't
     /// options.
     nonisolated static let freeText: Set<String> = [
-        "search", "url", "link", "link-add", "snippet-add", "note", "note-append", "define", "tab", "tabs",
+        "search", "url", "link", "define", "tab", "tabs",
     ]
 
     var usageLine: String { arguments.isEmpty ? name : "\(name) \(arguments)" }
